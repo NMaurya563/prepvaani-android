@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="24dp" android:gravity="center_vertical" android:background="#0B0C11">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PrepVaani" android:textColor="#B5FF50" android:textSize="32sp"/>
+<EditText android:id="@+id/address" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:singleLine="true" android:hint="Studio website address"/>
+<Button android:id="@+id/openStudio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open placement studio"/>
+<TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"/>
+</LinearLayout>
