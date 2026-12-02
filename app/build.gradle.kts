@@ -10,6 +10,9 @@ android {
     }
     compileSdk = 35
     defaultConfig {
+        val studio = providers.gradleProperty("studioUrl").orElse("").get()
+        require(studio.isEmpty() || Regex("https://[A-Za-z0-9.-]+/?").matches(studio))
+        resValue("string", "studio_url", studio)
         applicationId = "studio.prepvaani.mobile"
         minSdk = 24
         targetSdk = 34
@@ -18,4 +21,5 @@ android {
     }
 }
 dependencies { implementation("com.squareup.retrofit2:retrofit:2.11.0") }
+
 

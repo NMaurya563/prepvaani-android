@@ -22,9 +22,14 @@ class StudioActivity : Activity() {
         val address = findViewById<EditText>(R.id.address)
         val status = findViewById<TextView>(R.id.status)
         val button = findViewById<Button>(R.id.openStudio)
+        val deployedStudio = getString(R.string.studio_url)
         val prefs = getSharedPreferences("studio", MODE_PRIVATE)
         val debug = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
         address.setText(prefs.getString("origin", if (debug) "http://10.0.2.2:41731" else ""))
+        if (deployedStudio.isNotEmpty()) {
+            address.setText(deployedStudio)
+            address.visibility = android.view.View.GONE
+        }
         button.setOnClickListener {
             val url = address.text.toString().trim().trimEnd('/') + "/"
             val uri = Uri.parse(url)
@@ -56,7 +61,9 @@ class StudioActivity : Activity() {
                 }
             })
         }
+        if (deployedStudio.isNotEmpty() && state == null) button.performClick()
     }
     override fun onDestroy() { pending?.cancel(); super.onDestroy() }
 }
+
 
